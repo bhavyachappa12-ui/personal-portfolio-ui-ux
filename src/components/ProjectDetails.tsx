@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, ArrowUpRight, Figma, Sparkles, CheckCircle2, Layers, Cpu, ShieldAlert, Target, Lightbulb, Compass, Award } from 'lucide-react';
 import { Project } from '../data/projects';
 import { ImageWithFallback } from './ImageWithFallback';
-import { FinanceWireframes } from './FinanceWireframes';
+import { FinanceWireframes, FINANCE_SCREENS } from './FinanceWireframes';
 import { EmailTemplateShowcase } from './EmailTemplateShowcase';
 import { RaituVedikaShowcase } from './RaituVedikaShowcase';
+import { NyxWireframesShowcase, NYX_SCREENS } from './NyxWireframesShowcase';
 
 interface ProjectDetailsProps {
   project: Project | null;
@@ -104,10 +105,16 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose
                     className={`px-3 py-1 rounded-full border font-bold ${
                       project.status === 'Completed'
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : project.status === 'First Design'
+                        ? 'bg-blue-50 text-blue-700 border-blue-200'
                         : 'bg-amber-100 text-amber-900 border-amber-300'
                     }`}
                   >
-                    {project.status === 'Completed' ? '✓ ' : '⚡ '}
+                    {project.status === 'Completed'
+                      ? '✓ '
+                      : project.status === 'First Design'
+                      ? '★ '
+                      : ''}
                     {project.status}
                   </span>
                 )}
@@ -150,16 +157,69 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose
             </div>
 
             {/* Main Visual Image Showcase */}
-            <div className="rounded-2xl overflow-hidden border border-[#E5E5E5] bg-white shadow-sm min-h-[280px]">
-              <ImageWithFallback
-                src={project.image}
-                alt={project.name}
-                type={project.id as any}
-                title={project.name}
-                category={project.category}
-                className="w-full h-80 sm:h-96"
-              />
-            </div>
+            {project.id === 'nyx' ? (
+              <div className="preserve-light-mockup rounded-2xl overflow-hidden border border-[#E5E5E5] bg-gradient-to-br from-[#F3EFE8] via-[#EBE5DC] to-[#E2DDD5] shadow-sm p-4 sm:p-6">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 items-center">
+                  {[NYX_SCREENS[0], NYX_SCREENS[6], NYX_SCREENS[9], NYX_SCREENS[12]].map((screen) => (
+                    <div
+                      key={screen.src}
+                      className="rounded-xl overflow-hidden bg-[#EFECE6] border border-black/10 shadow-md aspect-[9/19]"
+                    >
+                      <img
+                        src={screen.src}
+                        alt={`NYX ${screen.title}`}
+                        className="w-full h-full object-contain object-top"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : project.id === 'finance-app' ? (
+              <div className="preserve-light-mockup rounded-2xl overflow-hidden border border-[#E5E5E5] bg-gradient-to-br from-[#EEF2FF] via-[#F8FAFC] to-[#DBEAFE] shadow-sm p-4 sm:p-6">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 items-center">
+                  {FINANCE_SCREENS.map((screen) => (
+                    <div
+                      key={screen.highFiSrc}
+                      className="rounded-xl overflow-hidden bg-white border border-blue-400/50 shadow-md aspect-[9/19]"
+                    >
+                      <img
+                        src={screen.highFiSrc}
+                        alt={`Finance App ${screen.title} high-fidelity`}
+                        className="w-full h-full object-contain object-top"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : project.id === 'email-template' ? (
+              <div className="preserve-light-mockup rounded-2xl overflow-hidden border border-[#E5E5E5] bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFC] to-[#DBEAFE] shadow-sm p-4 sm:p-6 flex items-center justify-center">
+                <div className="h-80 sm:h-[420px] rounded-xl overflow-hidden bg-white border border-blue-200/90 shadow-lg p-1.5">
+                  <img
+                    src={project.image}
+                    alt="Email Template newsletter Figma wireframe"
+                    className="h-full w-auto object-contain object-top rounded-lg"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-2xl overflow-hidden border border-[#E5E5E5] bg-white shadow-sm min-h-[280px]">
+                <ImageWithFallback
+                  src={project.image}
+                  alt={project.name}
+                  type={project.id as any}
+                  title={project.name}
+                  category={project.category}
+                  className="w-full h-80 sm:h-96"
+                />
+              </div>
+            )}
+
+            {/* Complete 16-Screen Wireframe Showcase for NYX */}
+            {project.id === 'nyx' && (
+              <div className="pt-2">
+                <NyxWireframesShowcase />
+              </div>
+            )}
 
             {/* Special Interactive Wireframes Section for Finance App */}
             {project.id === 'finance-app' && (

@@ -67,12 +67,12 @@ const PROJECT_BULLETS: Record<string, string[]> = {
     'Designed smart keyword, district, and budget filtering (Rs. 500-10,000), Coop-Credit tracking, rental ledger, and Telugu/Tenglish/English owner chat.',
   ],
   nyx: [
-    '11-screen end-to-end cosmetics shopping flow in Figma from splash screen through checkout and order confirmation barcodes.',
-    'Designed shade swatches, instant search, wishlist, and transparent order status tracking.',
+    '16-screen cosmetics shopping flow in Figma from splash, sign-up, and OTP verification through checkout and barcode confirmation.',
+    'Includes flash sale filters, shade swatches, wishlist, cart state updates, and notifications.',
   ],
   'finance-app': [
-    '4-step money transfer journey transitioning from low-fidelity wireframes to high-contrast mobile UI in Figma.',
-    'Covers instant balance view, quick actions (Scan QR, Transfer, Recharge), and clear transaction receipts.',
+    'First UI/UX design project: 4-step money transfer flow evolving from grayscale low-fidelity wireframes to electric-blue high-fidelity UI.',
+    'Covers Login, Dashboard balance view, Transfer Money form, and celebratory Payment Successful confirmation.',
   ],
   'email-template': [
     'Responsive auto-layout newsletter system in Figma with high-contrast hero header, highlights box, CTA, and 3-column feature grid.',
@@ -98,7 +98,7 @@ const STRENGTHS = [
 
 export const RESUME_FILENAME = 'Chappa-Naga-Venkata-Bhavya-Resume.pdf';
 
-export async function generateResumePdf(): Promise<void> {
+function buildResumeDoc(): jsPDF {
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -520,5 +520,16 @@ export async function generateResumePdf(): Promise<void> {
     { url: `mailto:${personalInfo.email}`, align: 'right' }
   );
 
+  return doc;
+}
+
+export async function generateResumePdf(): Promise<void> {
+  const doc = buildResumeDoc();
   doc.save(RESUME_FILENAME);
+}
+
+export function createResumePdfBlobUrl(): string {
+  const doc = buildResumeDoc();
+  const blob = doc.output('blob');
+  return URL.createObjectURL(blob);
 }

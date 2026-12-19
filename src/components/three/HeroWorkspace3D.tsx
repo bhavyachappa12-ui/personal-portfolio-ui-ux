@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { Moon, RotateCcw, Sun } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import {
   afterDrawSync,
   applyStudioLightingMood,
@@ -73,7 +73,7 @@ function dispatchPortfolioNavigate(detail: PortfolioNavigateDetail) {
 }
 
 export const HeroWorkspace3D: React.FC = () => {
-  const { isDark, setTheme } = useTheme();
+  const { isDark } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const [fallbackActive, setFallbackActive] = useState(false);
   const [hoveredInfo, setHoveredInfo] = useState<{ label: string; hint: string }>({
@@ -683,44 +683,6 @@ export const HeroWorkspace3D: React.FC = () => {
         className="w-full h-full touch-none"
         aria-label="Interactive 3D Creative Designer Workspace — drag to orbit or click objects to explore skills and projects"
       />
-
-      {/* Top-Left Studio Light / Dark Toggle */}
-      <div
-        className={`absolute top-3 left-3 flex items-center gap-0.5 p-0.5 rounded-lg border shadow-xs transition-colors ${
-          isDark
-            ? 'bg-slate-900/95 border-slate-700 text-slate-300'
-            : 'bg-white/95 border-[#E5E5E5] text-[#666666]'
-        }`}
-        role="group"
-        aria-label="3D Studio Lighting Mode"
-      >
-        <button
-          type="button"
-          onClick={() => setTheme('light')}
-          aria-pressed={!isDark}
-          className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono font-semibold transition-colors whitespace-nowrap ${
-            !isDark
-              ? 'bg-[#7C3AED] text-white'
-              : 'hover:text-white'
-          }`}
-        >
-          <Sun className="w-3 h-3" />
-          <span>Light</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setTheme('dark')}
-          aria-pressed={isDark}
-          className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono font-semibold transition-colors whitespace-nowrap ${
-            isDark
-              ? 'bg-[#7C3AED] text-white'
-              : 'hover:text-[#171717]'
-          }`}
-        >
-          <Moon className="w-3 h-3" />
-          <span>Dark</span>
-        </button>
-      </div>
 
       {/* Top-Right Reset View Control */}
       <button

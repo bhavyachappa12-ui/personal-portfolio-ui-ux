@@ -21,6 +21,19 @@
   }
 }
 
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', serif;
+  letter-spacing: 0.005em;
+}
+
+.hero-aura {
+  background: radial-gradient(65% 65% at 50% 45%, rgba(124, 58, 237, 0.14) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 78%);
+}
+
+html.dark .hero-aura {
+  background: radial-gradient(65% 65% at 50% 45%, rgba(124, 58, 237, 0.28) 0%, rgba(56, 189, 248, 0.12) 48%, transparent 80%);
+}
+
 /* Custom design grid background pattern */
 .bg-grid-pattern {
   background-size: 24px 24px;
@@ -100,6 +113,10 @@ html.dark .border-slate-200:not(.preserve-light-mockup *) {
 
 html.dark .text-\[\#171717\] {
   color: #F3F4F6;
+}
+
+html.dark .text-\[\#2A2A2A\] {
+  color: #E5E7EB;
 }
 
 html.dark .text-\[\#666666\] {

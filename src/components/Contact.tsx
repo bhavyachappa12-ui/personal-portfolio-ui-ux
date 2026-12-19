@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, MapPin, Send, Download, CheckCircle2, FileText, ArrowUpRight, Linkedin, Loader2, AlertCircle } from 'lucide-react';
+import { Mail, MapPin, Send, Download, Eye, CheckCircle2, FileText, ArrowUpRight, Linkedin, Loader2, AlertCircle } from 'lucide-react';
 import { personalInfo } from '../data/config';
 import { generateResumePdf } from '../utils/generateResumePdf';
+import { ResumePreviewModal } from './ResumePreviewModal';
 
 type SubmitStatus = 'idle' | 'sent' | 'needs_activation';
 type ResumeStatus = 'idle' | 'generating' | 'done' | 'error';
@@ -14,6 +15,7 @@ export const Contact: React.FC = () => {
   const [lastSenderName, setLastSenderName] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [resumeStatus, setResumeStatus] = useState<ResumeStatus>('idle');
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -172,40 +174,51 @@ export const Contact: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleDownloadResume}
-              disabled={resumeStatus === 'generating'}
-              className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-white text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 disabled:opacity-75 disabled:cursor-not-allowed ${
-                resumeStatus === 'done'
-                  ? 'bg-emerald-600 hover:bg-emerald-600'
-                  : resumeStatus === 'error'
-                  ? 'bg-red-600 hover:bg-red-700'
-                  : 'bg-[#171717] hover:bg-[#7C3AED]'
-              }`}
-            >
-              {resumeStatus === 'generating' ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Preparing PDF...</span>
-                </>
-              ) : resumeStatus === 'done' ? (
-                <>
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>PDF Downloaded!</span>
-                </>
-              ) : resumeStatus === 'error' ? (
-                <>
-                  <AlertCircle className="w-4 h-4" />
-                  <span>Try Again</span>
-                </>
-              ) : (
-                <>
-                  <Download className="w-4 h-4" />
-                  <span>Download PDF Resume</span>
-                </>
-              )}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(true)}
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#FAFAF8] border border-[#E5E5E5] text-[#171717] text-sm font-semibold hover:border-[#7C3AED] hover:text-[#7C3AED] transition-all duration-200 shadow-xs active:scale-95"
+              >
+                <Eye className="w-4 h-4" />
+                <span>Preview Resume</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadResume}
+                disabled={resumeStatus === 'generating'}
+                className={`inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-white text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow-md active:scale-95 disabled:opacity-75 disabled:cursor-not-allowed ${
+                  resumeStatus === 'done'
+                    ? 'bg-emerald-600 hover:bg-emerald-600'
+                    : resumeStatus === 'error'
+                    ? 'bg-red-600 hover:bg-red-700'
+                    : 'bg-[#171717] hover:bg-[#7C3AED]'
+                }`}
+              >
+                {resumeStatus === 'generating' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Preparing PDF...</span>
+                  </>
+                ) : resumeStatus === 'done' ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>PDF Downloaded!</span>
+                  </>
+                ) : resumeStatus === 'error' ? (
+                  <>
+                    <AlertCircle className="w-4 h-4" />
+                    <span>Try Again</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-4 h-4" />
+                    <span>Download PDF</span>
+                  </>
+                )}
+              </button>
+            </div>
             <span className="text-[11px] font-mono text-[#666666] md:pr-2">
               {resumeStatus === 'error'
                 ? 'Could not generate PDF. Please try again.'
@@ -449,6 +462,8 @@ export const Contact: React.FC = () => {
         </div>
 
       </div>
+
+      <ResumePreviewModal isOpen={previewOpen} onClose={() => setPreviewOpen(false)} />
     </section>
   );
 };

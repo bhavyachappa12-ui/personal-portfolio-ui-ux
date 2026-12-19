@@ -14,70 +14,65 @@ export const Hero: React.FC = () => {
   return (
     <section id="hero" className="relative pt-28 md:pt-36 pb-16 md:pb-24 overflow-hidden">
       {/* Background Subtle Designer Grid Pattern */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none -z-10" />
+      <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
 
           {/* Left Column: Text & Content */}
-          <div className="lg:col-span-6 space-y-6 text-left">
+          <div className="lg:col-span-6 space-y-7 text-left">
             {/* Small Greeting Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E5] shadow-xs text-xs md:text-sm font-medium text-[#171717]"
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E5] shadow-xs text-xs md:text-sm font-medium text-[#171717]"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Hi, I'm Bhavya 👋</span>
-              <span className="text-slate-300">|</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span>Hi, I'm Bhavya</span>
+              <span className="text-slate-300 dark:text-slate-600">|</span>
               <span className="text-[#666666] flex items-center gap-1">
                 <MapPin className="w-3 h-3 text-[#7C3AED]" /> Visakhapatnam, India
               </span>
             </motion.div>
 
-            {/* Main Name & Title */}
+            {/* Main Name, Role & Editorial Tagline */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="space-y-2"
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="space-y-4"
             >
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#171717] tracking-tight leading-[1.1]">
-                Chappa Naga Venkata Bhavya
-              </h1>
-              <p className="text-lg md:text-xl font-semibold text-[#7C3AED] tracking-tight">
-                UI/UX Designer & Creative Designer
-              </p>
-            </motion.div>
+              <div className="space-y-2.5">
+                <p className="text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase text-[#7C3AED]">
+                  UI/UX Designer & Creative Designer
+                </p>
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#171717] tracking-tight leading-[1.06]">
+                  Chappa Naga Venkata Bhavya
+                </h1>
+              </div>
 
-            {/* Main Dominant Headline */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#171717] leading-snug tracking-tight">
-                "Turning Creative Ideas into Simple, Meaningful Experiences."
+              <h2 className="font-serif-editorial italic text-2xl sm:text-3xl md:text-[2.1rem] font-normal text-[#2A2A2A] leading-[1.2] pl-4 border-l-2 border-[#7C3AED]/60 max-w-xl">
+                Turning Creative Ideas into Simple, Meaningful Experiences.
               </h2>
             </motion.div>
 
-            {/* Description */}
+            {/* Calm Supporting Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-base sm:text-lg text-[#666666] leading-relaxed max-w-2xl font-normal"
+              transition={{ duration: 0.55, delay: 0.16 }}
+              className="text-sm sm:text-base text-[#666666] leading-relaxed max-w-lg font-normal"
             >
               I create simple, intuitive and meaningful digital experiences by combining creative design, user thinking and technology.
             </motion.p>
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="pt-2 flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.55, delay: 0.24 }}
+              className="pt-1 flex flex-wrap items-center gap-3.5"
             >
               <button
                 type="button"
@@ -102,8 +97,8 @@ export const Hero: React.FC = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="pt-4 flex items-center gap-6 text-xs text-[#666666] font-mono"
+              transition={{ duration: 0.7, delay: 0.34 }}
+              className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#666666] font-mono"
             >
               <div className="flex items-center gap-1.5">
                 <Grid className="w-3.5 h-3.5 text-[#7C3AED]" />
@@ -116,45 +111,32 @@ export const Hero: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Right Column: Interactive 3D Creative Designer Workspace */}
+          {/* Right Column: Streamlined Interactive 3D Workspace */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.16 }}
             className="lg:col-span-6 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-xl">
+            <div className="relative w-full max-w-[34rem]">
+              {/* Soft theme-adaptive ambient aura (no harsh light box in dark mode) */}
+              <div
+                aria-hidden="true"
+                className="hero-aura pointer-events-none absolute -inset-6 sm:-inset-8 rounded-[2rem] blur-2xl -z-10 transition-opacity duration-500"
+              />
 
-              {/* Decorative Subtle Background Frame */}
-              <div className="absolute -inset-2 bg-gradient-to-tr from-purple-100/60 via-slate-100 to-indigo-100/40 rounded-3xl -rotate-1 border border-[#E5E5E5] -z-10" />
-
-              {/* Main Card Container */}
-              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-
-                {/* Figma Canvas Header */}
-                <div className="flex items-center justify-between text-xs font-mono text-[#666666] border-b border-[#E5E5E5] pb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                    <span className="font-semibold text-[#171717]">Frame 1080</span>
-                    <span className="text-slate-300">/</span>
-                    <span className="text-[#7C3AED] font-medium flex items-center gap-1">
-                      <MousePointer className="w-3 h-3" /> Bhavya Chappa
-                    </span>
-                  </div>
-                  <div className="px-2 py-0.5 rounded bg-slate-100 text-[10px] text-slate-600 font-mono">
-                    3D Figma Canvas
-                  </div>
-                </div>
-
-                {/* 3D Interactive Designer Workspace */}
+              {/* Single clean gallery frame wrapping the 3D scene */}
+              <div className="bg-white border border-[#E5E5E5] rounded-2xl p-2.5 sm:p-3 shadow-sm">
                 <HeroWorkspace3D />
 
-                {/* Quick Career Focus Tag */}
-                <div className="p-3 bg-[#FAFAF8] rounded-xl border border-[#E5E5E5] flex items-center justify-between gap-2 text-xs">
-                  <span className="text-[#666666] font-medium">Primary Focus</span>
-                  <span className="font-semibold bg-white px-2.5 py-1 rounded-md border border-[#E5E5E5] text-[#7C3AED] text-right">
-                    UI/UX & Creative Product Design
+                <div className="mt-2.5 px-1.5 pb-0.5 flex items-center justify-between gap-3 text-[11px] font-mono text-[#666666]">
+                  <span className="inline-flex items-center gap-1.5 truncate">
+                    <MousePointer className="w-3 h-3 text-[#7C3AED] shrink-0" />
+                    <span className="text-[#171717] font-semibold">Frame 1080</span>
+                    <span className="text-slate-300 dark:text-slate-600">·</span>
+                    <span className="truncate">UI/UX & Creative Product Design</span>
                   </span>
+                  <span className="text-[#7C3AED] shrink-0 hidden sm:inline">Interactive 3D</span>
                 </div>
               </div>
             </div>
