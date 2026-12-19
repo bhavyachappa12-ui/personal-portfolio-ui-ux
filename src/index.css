@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #FAFAF8;
+    color: #171717;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.dark body {
+    background-color: #0B0D13;
+    color: #F3F4F6;
+  }
+
+  html.dark ::selection {
+    background-color: rgba(167, 139, 250, 0.28);
+    color: #F5F3FF;
+  }
+}
+
+/* Custom design grid background pattern */
+.bg-grid-pattern {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+html.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html.dark .bg-dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+}
+
+/* Global Dark Studio Mode overrides aligned to portfolio tokens */
+html.dark .bg-\[\#FAFAF8\] {
+  background-color: #0B0D13;
+}
+
+html.dark .bg-\[\#FAFAF8\]\/90 {
+  background-color: rgba(11, 13, 19, 0.9);
+}
+
+html.dark .bg-\[\#FAFAF8\]\/60 {
+  background-color: rgba(11, 13, 19, 0.65);
+}
+
+html.dark .bg-white:not(.preserve-light-mockup *) {
+  background-color: #131622;
+}
+
+html.dark .bg-white\/95:not(.preserve-light-mockup *) {
+  background-color: rgba(19, 22, 34, 0.95);
+}
+
+html.dark .bg-white\/80:not(.preserve-light-mockup *) {
+  background-color: rgba(19, 22, 34, 0.85);
+}
+
+html.dark .hover\:bg-white:not(.preserve-light-mockup *):hover {
+  background-color: #191D2D;
+}
+
+html.dark .focus\:bg-white:not(.preserve-light-mockup *):focus {
+  background-color: #181C2B;
+}
+
+html.dark .bg-slate-50:not(.preserve-light-mockup *),
+html.dark .bg-slate-100:not(.preserve-light-mockup *) {
+  background-color: #181C2B;
+}
+
+html.dark .hover\:bg-slate-100:not(.preserve-light-mockup *):hover {
+  background-color: #202538;
+}
+
+html.dark .border-\[\#E5E5E5\] {
+  border-color: #252A3C;
+}
+
+html.dark .border-\[\#E5E5E5\]\/60 {
+  border-color: rgba(37, 42, 60, 0.7);
+}
+
+html.dark .border-slate-200:not(.preserve-light-mockup *) {
+  border-color: #252A3C;
+}
+
+html.dark .text-\[\#171717\] {
+  color: #F3F4F6;
+}
+
+html.dark .text-\[\#666666\] {
+  color: #A1A8B8;
+}
+
+html.dark .text-slate-700:not(.preserve-light-mockup *) {
+  color: #E5E7EB;
+}
+
+html.dark .text-slate-600:not(.preserve-light-mockup *) {
+  color: #A1A8B8;
+}
+
+html.dark .text-slate-500:not(.preserve-light-mockup *) {
+  color: #94A0B8;
+}
+
+html.dark .text-\[\#7C3AED\] {
+  color: #A78BFA;
+}
+
+html.dark .hover\:text-\[\#171717\]:hover {
+  color: #FFFFFF;
+}
+
+html.dark .hover\:text-\[\#7C3AED\]:hover {
+  color: #C4B5FD;
+}
+
+html.dark .group:hover .group-hover\:text-\[\#7C3AED\] {
+  color: #C4B5FD;
+}
+
+html.dark .bg-purple-50:not(.preserve-light-mockup *),
+html.dark .bg-purple-50\/70:not(.preserve-light-mockup *) {
+  background-color: rgba(124, 58, 237, 0.16);
+}
+
+html.dark .border-purple-200:not(.preserve-light-mockup *) {
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+html.dark .bg-emerald-50:not(.preserve-light-mockup *) {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+html.dark .border-emerald-200:not(.preserve-light-mockup *) {
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+html.dark .text-emerald-700:not(.preserve-light-mockup *) {
+  color: #6EE7B7;
+}
+
+html.dark .bg-emerald-100:not(.preserve-light-mockup *) {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+html.dark .text-emerald-600:not(.preserve-light-mockup *) {
+  color: #34D399;
+}
+
+html.dark .bg-amber-50:not(.preserve-light-mockup *),
+html.dark .bg-amber-100:not(.preserve-light-mockup *) {
+  background-color: rgba(245, 158, 11, 0.16);
+}
+
+html.dark .border-amber-200:not(.preserve-light-mockup *) {
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+html.dark .text-amber-700:not(.preserve-light-mockup *),
+html.dark .text-amber-600:not(.preserve-light-mockup *) {
+  color: #FCD34D;
+}
+
+html.dark .bg-red-50:not(.preserve-light-mockup *) {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+html.dark .border-red-200:not(.preserve-light-mockup *) {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+html.dark .text-red-700:not(.preserve-light-mockup *),
+html.dark .text-red-600:not(.preserve-light-mockup *) {
+  color: #FCA5A5;
+}
+
+html.dark .bg-red-600\/80,
+html.dark .text-red-600\/80 {
+  color: rgba(252, 165, 165, 0.85);
+}
+
+/* Primary monochrome buttons flip cleanly to luminous pill in dark mode */
+html.dark a.bg-\[\#171717\],
+html.dark button.bg-\[\#171717\] {
+  background-color: #F3F4F6;
+  color: #0B0D13;
+}
+
+html.dark a.bg-\[\#171717\]:hover,
+html.dark button.bg-\[\#171717\]:hover,
+html.dark .hover\:bg-\[\#171717\]:hover {
+  background-color: #7C3AED;
+  color: #FFFFFF;
+}
+
+html.dark .placeholder\:text-slate-400::placeholder {
+  color: #6E768A;
+}
+
+html.dark .shadow-xs,
+html.dark .shadow-sm {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Keep realistic light email & mobile app mockups readable inside modals */
+html.dark .bg-white.preserve-light {
+  background-color: #FFFFFF;
+  color: #171717;
+}
+
+/* Smooth theme transition on structural surfaces */
+section,
+header,
+footer,
+nav,
+main {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.3s ease;
+}
+
+/* Custom fine scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0B0D13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2C334A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A1A1AA;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4C5675;
+}
