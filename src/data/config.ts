@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: 'Chappa Naga Venkata Bhavya',
   shortName: 'Bhavya',
-  title: 'UI/UX Designer & Web Developer',
+  title: 'UI/UX & Product Designer · AI-Assisted UX · Web Developer',
   location: 'Visakhapatnam, Andhra Pradesh, India',
   email: 'bhavyachappa12@gmail.com',
   tagline: '"Turning Creative Ideas into Simple, Meaningful Experiences."',

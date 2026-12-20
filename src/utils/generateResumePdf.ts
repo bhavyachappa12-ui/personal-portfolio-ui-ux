@@ -33,7 +33,7 @@ const COLORS = {
 };
 
 export const RESUME_SUMMARY =
-  'B.Tech 3rd-year Computer Science and Engineering student at Jawaharlal Nehru Technological University Gurajada Vizianagaram (JNTUGV), passionate about UI/UX design, creative problem solving, AI-assisted workflows, and building practical digital experiences. Skilled in Figma, wireframing, prototyping, and responsive frontend fundamentals.';
+  'B.Tech 3rd-year Computer Science and Engineering student at Jawaharlal Nehru Technological University Gurajada Vizianagaram (JNTUGV), specializing in UI/UX & product design, AI-assisted UX workflows, and responsive web development. Experienced in Figma, wireframing, prototyping, HTML/CSS, JavaScript, and React to build intuitive, real-world digital experiences.';
 
 export const EXPERIENCES = [
   {
@@ -110,10 +110,10 @@ function buildResumeDoc(): jsPDF {
   });
 
   doc.setProperties({
-    title: `${personalInfo.name} - UI/UX Designer & Web Developer Resume`,
-    subject: 'Curriculum Vitae - UI/UX Design & Web Development',
+    title: `${personalInfo.name} - UI/UX & Product Designer, AI-Assisted UX & Web Developer Resume`,
+    subject: 'Curriculum Vitae - UI/UX, Product Design, AI-Assisted UX & Web Development',
     author: personalInfo.name,
-    keywords: 'UI/UX Designer, Web Developer, Figma, React, Wireframing, Prototyping, Resume',
+    keywords: 'UI/UX Designer, Product Designer, AI-Assisted UX, Web Developer, Figma, React, Wireframing, Prototyping, Resume',
   });
 
   const pageWidth = 210;
@@ -140,14 +140,16 @@ function buildResumeDoc(): jsPDF {
   const afterNameY = 14.5 + (nameLines.length - 1) * 6.5;
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.8);
+  doc.setFontSize(8.6);
   doc.setTextColor(...COLORS.body);
-  doc.text(sanitizePdfText(personalInfo.title), marginX, afterNameY + 5.8);
+  const titleLines = doc.splitTextToSize(sanitizePdfText(personalInfo.title), headerLeftWidth);
+  doc.text(titleLines, marginX, afterNameY + 5.6);
 
+  const afterTitleY = afterNameY + 5.6 + (titleLines.length - 1) * 3.8;
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(8.2);
   doc.setTextColor(...COLORS.muted);
-  doc.text(sanitizePdfText(personalInfo.tagline), marginX, afterNameY + 11.2);
+  doc.text(sanitizePdfText(personalInfo.tagline), marginX, afterTitleY + 5.2);
 
   // Header Right: Contact & clickable links
   const rightX = pageWidth - marginX;

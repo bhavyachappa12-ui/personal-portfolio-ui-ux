@@ -73,7 +73,7 @@ export const Services: React.FC = () => {
             </h2>
           </div>
           <p className="text-[#666666] text-sm max-w-md">
-            Human-centered UI/UX design and responsive web development services focused on visual clarity, clean code, and intuitive user journeys.
+            Human-centered UI/UX &amp; product design, AI-assisted UX workflows, and responsive web development focused on clarity and intuitive journeys.
           </p>
         </div>
 

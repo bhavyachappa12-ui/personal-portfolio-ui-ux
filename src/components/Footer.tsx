@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED]" />
             </div>
             <p className="text-sm font-semibold text-[#7C3AED]">
-              UI/UX Designer & Web Developer
+              UI/UX &amp; Product Designer · AI-Assisted UX · Web Developer
             </p>
             <p className="text-xs sm:text-sm text-[#666666] leading-relaxed italic">
               "Turning Creative Ideas into Simple, Meaningful Experiences."
@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium hover:border-emerald-400 transition-colors"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                <span>Open to UI/UX Internships, Web Development &amp; Freelance</span>
+                <span>Open to UI/UX, Product Design, AI UX &amp; Web Dev Internships</span>
               </a>
             </div>
           </div>

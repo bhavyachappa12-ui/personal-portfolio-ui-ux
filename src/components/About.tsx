@@ -51,7 +51,7 @@ export const About: React.FC = () => {
                 I am a B.Tech 3rd-year Computer Science and Engineering student from Jawaharlal Nehru Technological University Gurajada Vizianagaram. I am passionate about UI/UX design, creative problem solving, AI and building practical digital experiences.
               </p>
               <p className="text-base text-[#666666] leading-relaxed">
-                I enjoy creating user-focused designs using Figma, wireframing, and prototyping—and bringing them to life through clean, responsive web development with HTML, CSS, JavaScript, and React. I am continuously sharpening both my design and coding skills to grow as a versatile UI/UX Designer &amp; Web Developer.
+                I enjoy crafting end-to-end product design in Figma—from wireframing and prototyping to AI-assisted UX workflows—and bringing interfaces to life through clean, responsive web development with HTML, CSS, JavaScript, and React. I am continuously sharpening both my design and coding skills to grow as a versatile UI/UX &amp; Product Designer and Web Developer.
               </p>
             </div>
 
@@ -77,7 +77,7 @@ export const About: React.FC = () => {
                   Primary Professional Focus
                 </span>
                 <span className="text-[11px] font-mono text-[#7C3AED] mt-2 block">
-                  Figma · React · HTML · CSS
+                  Product Design · AI UX · React
                 </span>
               </div>
             </div>

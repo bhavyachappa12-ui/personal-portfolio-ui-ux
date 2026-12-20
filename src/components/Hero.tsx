@@ -45,7 +45,7 @@ export const Hero: React.FC = () => {
             >
               <div className="space-y-2.5">
                 <p className="text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase text-[#7C3AED]">
-                  UI/UX Designer & Web Developer
+                  UI/UX &amp; Product Designer · AI-Assisted UX · Web Developer
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#171717] tracking-tight leading-[1.06]">
                   Chappa Naga Venkata Bhavya
@@ -64,7 +64,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.55, delay: 0.16 }}
               className="text-sm sm:text-base text-[#666666] leading-relaxed max-w-lg font-normal"
             >
-              I create simple, intuitive and meaningful digital experiences by combining creative design, user thinking and technology.
+              I design and build simple, intuitive digital experiences across product design, AI-assisted UX, and responsive web development.
             </motion.p>
 
             {/* CTA Buttons */}
