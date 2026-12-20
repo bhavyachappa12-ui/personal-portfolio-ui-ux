@@ -336,6 +336,21 @@ function buildResumeDoc(): jsPDF {
         url: project.liveUrl,
         align: 'right',
       });
+    } else if (project.figmaUrl) {
+      const figmaShortLabel = project.figmaLabel?.includes('Prototype')
+        ? 'Figma Prototype'
+        : 'Figma (Dev Mode)';
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.2);
+      doc.setTextColor(...COLORS.emerald);
+      doc.textWithLink(figmaShortLabel, leftX + leftWidth, ly, {
+        url: project.figmaUrl,
+        align: 'right',
+      });
+      const tw = doc.getTextWidth(figmaShortLabel);
+      doc.setDrawColor(...COLORS.accentBorder);
+      doc.setLineWidth(0.2);
+      doc.line(leftX + leftWidth - tw, ly + 0.6, leftX + leftWidth, ly + 0.6);
     }
     ly += 3.9;
 

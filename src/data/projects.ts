@@ -10,6 +10,8 @@ export interface Project {
   category: string;
   status?: string;
   liveUrl?: string;
+  figmaUrl?: string;
+  figmaLabel?: string;
   description: string;
   role: string;
   tools: string[];
@@ -40,6 +42,8 @@ export const projects: Project[] = [
     id: "nyx",
     name: "NYX",
     category: "E-Commerce Website & Mobile App",
+    figmaUrl: "https://www.figma.com/proto/6KadhPN5QIhPCdZdJuec9U/E-Commerce-App?node-id=0-1&t=j7Md4PbvDoIeT2Yf-1",
+    figmaLabel: "View Figma Prototype",
     description: "An e-commerce cosmetics and beauty shopping application designed in Figma featuring 16 connected mobile screens—from splash, sign-up, and OTP verification through flash sales, shade swatches, cart management, checkout, barcode confirmation, wishlist, and notifications.",
     role: "UI/UX Designer",
     tools: ["Figma", "Wireframing", "UI Design", "Prototyping"],
@@ -68,6 +72,8 @@ export const projects: Project[] = [
     name: "Finance App",
     category: "Finance App / UI UX",
     status: "First Design",
+    figmaUrl: "https://www.figma.com/design/7FtfeKKGu8feW0rmP8U3CO/Finance-App?node-id=0-1&m=dev",
+    figmaLabel: "Open in Figma (Dev Mode)",
     description: "My very first UI/UX design project in Figma—a complete mobile banking and money transfer experience showcasing the full evolution from 4 grayscale low-fidelity wireframes to 4 polished electric-blue high-fidelity UI screens.",
     role: "UI/UX Designer",
     tools: ["Figma", "Wireframing", "UI Design", "Prototyping"],
@@ -95,6 +101,8 @@ export const projects: Project[] = [
     id: "email-template",
     name: "Email Template",
     category: "Email Marketing & Newsletter System",
+    figmaUrl: "https://www.figma.com/design/qkst8czM4W0qa0sjgabrOT/Email-template?node-id=2-7&m=dev&t=1u2RNTagLeYze4MP-1",
+    figmaLabel: "Open in Figma (Dev Mode)",
     description: "A clean, conversion-focused HTML newsletter email template designed in Figma featuring a high-contrast hero header, key highlights card, primary CTA, 3-column feature grid, and compliant footer block.",
     role: "UI/UX Designer",
     tools: ["Figma", "Email Design", "HTML/CSS", "Canva"],

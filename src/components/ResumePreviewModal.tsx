@@ -382,6 +382,21 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                                         <ExternalLink className="w-2.5 h-2.5" />
                                       </a>
                                     )}
+                                    {!project.liveUrl && project.figmaUrl && (
+                                      <a
+                                        href={project.figmaUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-[#1F2937] underline decoration-gray-300 hover:text-black font-medium"
+                                      >
+                                        <span>
+                                          {project.figmaLabel?.includes('Prototype')
+                                            ? 'Figma Prototype'
+                                            : 'Figma (Dev Mode)'}
+                                        </span>
+                                        <ExternalLink className="w-2.5 h-2.5" />
+                                      </a>
+                                    )}
                                   </div>
 
                                   <ul className="space-y-1 pt-0.5">

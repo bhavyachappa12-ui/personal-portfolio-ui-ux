@@ -147,15 +147,43 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
       </div>
 
       {/* Card Action Footer */}
-      <div className="p-6 pt-0">
+      <div className="p-6 pt-0 flex items-center gap-2.5">
         <button
           type="button"
           onClick={() => onOpenCaseStudy(project)}
-          className="w-full py-3 px-4 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] text-xs font-semibold text-[#171717] group-hover:bg-[#171717] group-hover:text-white group-hover:border-[#171717] transition-all duration-200 flex items-center justify-center gap-2 shadow-xs"
+          className="flex-1 py-3 px-4 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] text-xs font-semibold text-[#171717] group-hover:bg-[#171717] group-hover:text-white group-hover:border-[#171717] transition-all duration-200 flex items-center justify-center gap-2 shadow-xs"
         >
           <span>View Case Study</span>
           <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </button>
+
+        {project.figmaUrl && (
+          <a
+            href={project.figmaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.figmaLabel ?? 'Open in Figma'} for ${project.name}`}
+            title={project.figmaLabel ?? 'Open in Figma'}
+            className="py-3 px-3.5 rounded-xl bg-white border border-[#E5E5E5] text-xs font-semibold text-[#171717] hover:border-[#7C3AED] hover:text-[#7C3AED] transition-all duration-200 inline-flex items-center gap-1.5 shadow-xs shrink-0"
+          >
+            <Figma className="w-4 h-4" />
+            <span className="hidden sm:inline">Figma</span>
+          </a>
+        )}
+
+        {!project.figmaUrl && project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit live site for ${project.name}`}
+            title="Visit Live Project"
+            className="py-3 px-3.5 rounded-xl bg-white border border-[#E5E5E5] text-xs font-semibold text-[#171717] hover:border-[#7C3AED] hover:text-[#7C3AED] transition-all duration-200 inline-flex items-center gap-1.5 shadow-xs shrink-0"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span className="hidden sm:inline">Live</span>
+          </a>
+        )}
       </div>
     </motion.div>
   );

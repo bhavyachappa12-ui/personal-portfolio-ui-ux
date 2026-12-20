@@ -184,6 +184,18 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
+                {project.figmaUrl && (
+                  <a
+                    href={project.figmaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#171717] text-white font-semibold hover:bg-[#7C3AED] transition-colors"
+                  >
+                    <Figma className="w-3.5 h-3.5" />
+                    <span>{project.figmaLabel ?? 'Open in Figma'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#171717] tracking-tight">
