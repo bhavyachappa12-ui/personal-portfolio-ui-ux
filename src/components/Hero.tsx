@@ -45,7 +45,7 @@ export const Hero: React.FC = () => {
             >
               <div className="space-y-2.5">
                 <p className="text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase text-[#7C3AED]">
-                  UI/UX Designer & Creative Designer
+                  UI/UX Designer & Web Developer
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#171717] tracking-tight leading-[1.06]">
                   Chappa Naga Venkata Bhavya

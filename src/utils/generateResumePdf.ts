@@ -17,18 +17,18 @@ const sanitizePdfText = (text: string): string =>
 const formatUrlLabel = (url: string): string =>
   url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-// Palette aligned with portfolio design system
+// Refined monochrome charcoal & slate palette for a classic, ATS-friendly resume
 const COLORS = {
-  ink: [23, 23, 23] as const, // #171717
-  accent: [124, 58, 237] as const, // #7C3AED
-  accentSoft: [245, 243, 255] as const, // #F5F3FF
-  accentBorder: [221, 214, 254] as const, // #DDD6FE
-  body: [68, 68, 68] as const, // #444444
-  muted: [102, 102, 102] as const, // #666666
-  border: [229, 229, 229] as const, // #E5E5E5
-  sidebarBg: [250, 250, 248] as const, // #FAFAF8
-  emerald: [5, 150, 105] as const, // #059669
-  emeraldSoft: [236, 253, 245] as const, // #ECFDF5
+  ink: [17, 24, 39] as const, // #111827
+  accent: [31, 41, 55] as const, // #1F2937
+  accentSoft: [243, 244, 246] as const, // #F3F4F6
+  accentBorder: [209, 213, 219] as const, // #D1D5DB
+  body: [55, 65, 81] as const, // #374151
+  muted: [107, 114, 128] as const, // #6B7280
+  border: [229, 231, 235] as const, // #E5E7EB
+  sidebarBg: [249, 250, 251] as const, // #F9FAFB
+  emerald: [55, 65, 81] as const, // #374151 (neutral slate)
+  emeraldSoft: [243, 244, 246] as const, // #F3F4F6 (neutral pill)
   white: [255, 255, 255] as const,
 };
 
@@ -110,10 +110,10 @@ function buildResumeDoc(): jsPDF {
   });
 
   doc.setProperties({
-    title: `${personalInfo.name} - UI/UX Designer Resume`,
-    subject: 'Curriculum Vitae - UI/UX Design & Frontend Portfolio',
+    title: `${personalInfo.name} - UI/UX Designer & Web Developer Resume`,
+    subject: 'Curriculum Vitae - UI/UX Design & Web Development',
     author: personalInfo.name,
-    keywords: 'UI/UX Designer, Figma, Wireframing, Prototyping, Web Development, Resume',
+    keywords: 'UI/UX Designer, Web Developer, Figma, React, Wireframing, Prototyping, Resume',
   });
 
   const pageWidth = 210;
@@ -121,13 +121,13 @@ function buildResumeDoc(): jsPDF {
   const marginX = 14;
   const contentWidth = pageWidth - marginX * 2; // 182mm
 
-  // Top accent bar
-  doc.setFillColor(...COLORS.accent);
-  doc.rect(0, 0, pageWidth, 3.2, 'F');
+  // Minimal charcoal top rule
+  doc.setFillColor(...COLORS.ink);
+  doc.rect(0, 0, pageWidth, 2.6, 'F');
 
-  // Subtle decorative header tint
-  doc.setFillColor(...COLORS.sidebarBg);
-  doc.rect(0, 3.2, pageWidth, 37.8, 'F');
+  // Clean white header band
+  doc.setFillColor(...COLORS.white);
+  doc.rect(0, 2.6, pageWidth, 38.4, 'F');
 
   // Header Left: Identity
   const headerLeftWidth = 114;
@@ -139,9 +139,9 @@ function buildResumeDoc(): jsPDF {
 
   const afterNameY = 14.5 + (nameLines.length - 1) * 6.5;
 
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.setTextColor(...COLORS.accent);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.8);
+  doc.setTextColor(...COLORS.body);
   doc.text(sanitizePdfText(personalInfo.title), marginX, afterNameY + 5.8);
 
   doc.setFont('helvetica', 'italic');
@@ -217,12 +217,11 @@ function buildResumeDoc(): jsPDF {
   const rightColX = leftX + leftWidth + gutter; // 136mm
   const rightColWidth = pageWidth - marginX - rightColX; // 60mm
 
-  // Vertical sidebar card background
+  // Clean vertical hairline divider separating main column & sidebar (no heavy box)
   const footerTop = 283;
-  doc.setFillColor(...COLORS.sidebarBg);
   doc.setDrawColor(...COLORS.border);
-  doc.setLineWidth(0.25);
-  doc.roundedRect(rightColX - 3.5, columnsTop - 2, rightColWidth + 7, footerTop - columnsTop - 1, 2, 2, 'FD');
+  doc.setLineWidth(0.3);
+  doc.line(rightColX - 4, columnsTop, rightColX - 4, footerTop - 3);
 
   // Helper: Draw section title
   const drawSectionHeading = (title: string, x: number, yPos: number, width: number) => {
@@ -513,7 +512,7 @@ function buildResumeDoc(): jsPDF {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.2);
   doc.setTextColor(...COLORS.muted);
-  doc.text(sanitizePdfText(`${personalInfo.name}  |  UI/UX Designer & Creative Designer`), marginX, pageHeight - 8.5);
+  doc.text(sanitizePdfText(`${personalInfo.name}  |  ${personalInfo.title}`), marginX, pageHeight - 8.5);
   doc.textWithLink(
     personalInfo.email,
     pageWidth - marginX,

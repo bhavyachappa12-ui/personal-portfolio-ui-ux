@@ -114,7 +114,7 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
             {/* Modal Header */}
             <div className="px-4 sm:px-6 py-3 bg-[#FAFAF8] border-b border-[#E5E5E5] flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED] shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-white border border-[#E5E5E5] flex items-center justify-center text-[#171717] shrink-0">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -122,7 +122,7 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                     {RESUME_FILENAME}
                   </h3>
                   <p className="text-[11px] font-mono text-[#666666]">
-                    A4 Resume Preview · Works on desktop & mobile
+                    Executive A4 Resume · Ready to share
                   </p>
                 </div>
               </div>
@@ -213,42 +213,42 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                 className="mx-auto transition-[max-width] duration-200 ease-out"
                 style={{ maxWidth: `${Math.round(800 * (zoom / 100))}px` }}
               >
-                {/* Authentic A4 Sheet */}
-                <article className="bg-white text-[#171717] shadow-2xl border border-slate-200 rounded-sm overflow-hidden">
-                  {/* Top Accent Bar */}
-                  <div className="h-2 bg-[#7C3AED]" />
+                {/* Classic Executive Monochrome A4 Sheet */}
+                <article className="bg-white text-[#111827] shadow-2xl border border-gray-300 rounded-[2px] overflow-hidden">
+                  {/* Thin Charcoal Top Rule */}
+                  <div className="h-[5px] bg-[#111827]" />
 
-                  {/* Resume Header */}
-                  <header className="bg-[#FAFAF8] border-b border-[#E5E5E5] px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                  {/* Clean White Header */}
+                  <header className="bg-white border-b border-gray-200 px-6 sm:px-9 py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div className="space-y-1 max-w-md">
-                      <h1 className="text-xl sm:text-2xl font-extrabold text-[#171717] tracking-tight leading-tight">
+                      <h1 className="text-xl sm:text-[26px] font-bold text-[#111827] tracking-tight leading-tight">
                         {personalInfo.name}
                       </h1>
-                      <p className="text-xs sm:text-sm font-bold text-[#7C3AED]">
+                      <p className="text-xs sm:text-sm font-medium text-[#374151] tracking-wide">
                         {personalInfo.title}
                       </p>
-                      <p className="text-[11px] sm:text-xs italic text-[#666666]">
+                      <p className="text-[11px] sm:text-xs italic text-[#6B7280]">
                         {personalInfo.tagline}
                       </p>
                     </div>
 
-                    <div className="flex flex-col sm:items-end gap-1 text-[11px] text-[#171717] shrink-0">
+                    <div className="flex flex-col sm:items-end gap-1 text-[11px] text-[#374151] shrink-0">
                       <a
                         href={`mailto:${personalInfo.email}`}
-                        className="inline-flex items-center gap-1.5 underline decoration-[#DDD6FE] hover:text-[#7C3AED]"
+                        className="inline-flex items-center gap-1.5 underline decoration-gray-300 hover:text-[#111827]"
                       >
-                        <Mail className="w-3 h-3 text-[#7C3AED] sm:hidden" />
+                        <Mail className="w-3 h-3 text-[#6B7280] sm:hidden" />
                         <span>{personalInfo.email}</span>
                       </a>
-                      <span className="inline-flex items-center gap-1.5 text-[#666666]">
-                        <MapPin className="w-3 h-3 text-[#7C3AED] sm:hidden" />
+                      <span className="inline-flex items-center gap-1.5 text-[#6B7280]">
+                        <MapPin className="w-3 h-3 text-[#6B7280] sm:hidden" />
                         <span>{personalInfo.location}</span>
                       </span>
                       <a
                         href={personalInfo.socials.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline decoration-[#DDD6FE] hover:text-[#7C3AED]"
+                        className="underline decoration-gray-300 hover:text-[#111827]"
                       >
                         {formatUrlLabel(personalInfo.socials.linkedin)}
                       </a>
@@ -256,7 +256,7 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                         href={personalInfo.socials.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline decoration-[#DDD6FE] hover:text-[#7C3AED]"
+                        className="underline decoration-gray-300 hover:text-[#111827]"
                       >
                         {formatUrlLabel(personalInfo.socials.github)}
                       </a>
@@ -264,7 +264,7 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                         href={personalInfo.socials.figma}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline decoration-[#DDD6FE] hover:text-[#7C3AED]"
+                        className="underline decoration-gray-300 hover:text-[#111827]"
                       >
                         {formatUrlLabel(personalInfo.socials.figma)}
                       </a>
@@ -272,27 +272,27 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                   </header>
 
                   {/* Body Content */}
-                  <div className="px-5 sm:px-8 py-5 sm:py-6 space-y-5">
+                  <div className="px-6 sm:px-9 py-6 space-y-5">
                     {/* Summary */}
-                    <section className="pb-4 border-b border-[#E5E5E5] space-y-1.5">
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED]">
+                    <section className="pb-4 border-b border-gray-200 space-y-1.5">
+                      <div className="flex items-center gap-2.5">
+                        <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2937]">
                           Summary
                         </h2>
-                        <span className="w-6 h-0.5 bg-[#7C3AED]" />
+                        <span className="w-8 h-px bg-[#1F2937]" />
                       </div>
-                      <p className="text-xs leading-relaxed text-[#444444]">
+                      <p className="text-xs leading-relaxed text-[#374151]">
                         {RESUME_SUMMARY}
                       </p>
                     </section>
 
-                    {/* 2-Column Resume Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-[1.75fr_1fr] gap-6 items-start">
+                    {/* 2-Column Resume Grid separated by a crisp vertical hairline */}
+                    <div className="grid grid-cols-1 md:grid-cols-[1.8fr_1fr] gap-6 md:gap-0 items-start">
                       {/* Left Column */}
-                      <div className="space-y-6">
+                      <div className="space-y-6 md:pr-6">
                         {/* Experience & Training */}
                         <section className="space-y-3.5">
-                          <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] pb-1 border-b border-[#DDD6FE]">
+                          <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2937] pb-1.5 border-b border-gray-300">
                             Experience &amp; Training
                           </h2>
 
@@ -300,26 +300,26 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                             {EXPERIENCES.map((exp) => (
                               <div key={exp.title} className="space-y-1">
                                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                                  <h3 className="text-sm font-bold text-[#171717]">
+                                  <h3 className="text-sm font-bold text-[#111827]">
                                     {exp.title}
                                   </h3>
-                                  <span className="text-[11px] text-[#666666] font-mono">
+                                  <span className="text-[11px] text-[#6B7280] font-mono">
                                     {exp.period}
                                   </span>
                                 </div>
-                                <p className="text-[11px] font-bold text-[#7C3AED]">
+                                <p className="text-[11px] font-semibold text-[#374151]">
                                   {exp.organization} &nbsp;|&nbsp; {exp.type}
                                 </p>
-                                <p className="text-xs text-[#444444] leading-relaxed">
+                                <p className="text-xs text-[#374151] leading-relaxed">
                                   {exp.description}
                                 </p>
                                 <ul className="space-y-1 pt-0.5">
                                   {exp.highlights.map((item) => (
                                     <li
                                       key={item}
-                                      className="flex items-start gap-2 text-[11px] text-[#444444] leading-snug"
+                                      className="flex items-start gap-2 text-[11px] text-[#374151] leading-snug"
                                     >
-                                      <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] mt-1.5 shrink-0" />
+                                      <span className="w-1 h-1 rounded-full bg-[#374151] mt-[7px] shrink-0" />
                                       <span>{item}</span>
                                     </li>
                                   ))}
@@ -331,7 +331,7 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
 
                         {/* Selected Projects */}
                         <section className="space-y-3.5">
-                          <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] pb-1 border-b border-[#DDD6FE]">
+                          <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2937] pb-1.5 border-b border-gray-300">
                             Selected Projects
                           </h2>
 
@@ -342,33 +342,33 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                               return (
                                 <div
                                   key={project.id}
-                                  className={`pl-3 border-l-[3px] space-y-1 ${
-                                    isCompleted ? 'border-[#059669]' : 'border-[#DDD6FE]'
+                                  className={`pl-3 border-l-2 space-y-1 ${
+                                    isCompleted ? 'border-[#1F2937]' : 'border-gray-300'
                                   }`}
                                 >
                                   <div className="flex items-center justify-between gap-2 flex-wrap">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                      <h3 className="text-sm font-bold text-[#171717]">
+                                      <h3 className="text-sm font-bold text-[#111827]">
                                         {project.name}
                                       </h3>
                                       {isCompleted && (
-                                        <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] text-[#059669] text-[9px] font-bold uppercase tracking-wide">
+                                        <span className="px-1.5 py-0.5 rounded-[2px] bg-gray-100 border border-gray-300 text-[#374151] text-[9px] font-semibold uppercase tracking-wider">
                                           Completed
                                         </span>
                                       )}
                                       {project.status === 'First Design' && (
-                                        <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[9px] font-bold uppercase tracking-wide">
+                                        <span className="px-1.5 py-0.5 rounded-[2px] bg-gray-100 border border-gray-300 text-[#4B5563] text-[9px] font-semibold uppercase tracking-wider">
                                           First Design
                                         </span>
                                       )}
                                     </div>
-                                    <span className="text-[10.5px] text-[#666666]">
+                                    <span className="text-[10.5px] text-[#6B7280]">
                                       {project.role}
                                     </span>
                                   </div>
 
                                   <div className="flex items-center justify-between gap-2 flex-wrap text-[11px]">
-                                    <span className="text-[#7C3AED] font-medium">
+                                    <span className="text-[#4B5563] font-medium">
                                       {project.category}
                                     </span>
                                     {project.liveUrl && (
@@ -376,7 +376,7 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                                         href={project.liveUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 text-[#059669] hover:underline font-medium"
+                                        className="inline-flex items-center gap-1 text-[#1F2937] underline decoration-gray-300 hover:text-black font-medium"
                                       >
                                         <span>{formatUrlLabel(project.liveUrl)}</span>
                                         <ExternalLink className="w-2.5 h-2.5" />
@@ -388,15 +388,15 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                                     {bullets.map((b) => (
                                       <li
                                         key={b}
-                                        className="flex items-start gap-2 text-[11px] text-[#444444] leading-snug"
+                                        className="flex items-start gap-2 text-[11px] text-[#374151] leading-snug"
                                       >
-                                        <span className="w-1 h-1 rounded-full bg-[#666666] mt-1.5 shrink-0" />
+                                        <span className="w-1 h-1 rounded-full bg-[#6B7280] mt-[7px] shrink-0" />
                                         <span>{b}</span>
                                       </li>
                                     ))}
                                   </ul>
 
-                                  <p className="text-[10.5px] font-semibold text-[#666666] pt-0.5">
+                                  <p className="text-[10.5px] font-semibold text-[#6B7280] pt-0.5">
                                     Tools: {project.tools.join(', ')}
                                   </p>
                                 </div>
@@ -406,45 +406,45 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                         </section>
                       </div>
 
-                      {/* Right Sidebar */}
-                      <aside className="bg-[#FAFAF8] border border-[#E5E5E5] rounded-lg p-4 space-y-5">
+                      {/* Right Column (clean vertical hairline divider, no heavy tinted card) */}
+                      <aside className="md:border-l md:border-gray-200 md:pl-6 space-y-5">
                         {/* Education */}
                         <section className="space-y-1.5">
-                          <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] pb-1 border-b border-[#DDD6FE]">
+                          <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2937] pb-1.5 border-b border-gray-300">
                             Education
                           </h2>
-                          <h3 className="text-xs font-bold text-[#171717] leading-snug pt-0.5">
-                            B.Tech - Computer Science &amp; Engineering
+                          <h3 className="text-xs font-bold text-[#111827] leading-snug pt-0.5">
+                            B.Tech — Computer Science &amp; Engineering
                           </h3>
-                          <p className="text-[11px] font-bold text-[#7C3AED] leading-snug">
+                          <p className="text-[11px] font-semibold text-[#374151] leading-snug">
                             Jawaharlal Nehru Technological University Gurajada Vizianagaram
                           </p>
-                          <p className="text-[10.5px] text-[#666666]">
-                            2024 - 2028 &nbsp;|&nbsp; Vizianagaram, AP
+                          <p className="text-[10.5px] text-[#6B7280]">
+                            2024 – 2028 &nbsp;|&nbsp; Vizianagaram, AP
                           </p>
-                          <p className="text-[10.5px] italic text-[#059669]">
+                          <p className="text-[10.5px] italic text-[#4B5563]">
                             Currently Pursuing (3rd Year)
                           </p>
-                          <p className="text-[10.5px] text-[#444444] leading-relaxed">
+                          <p className="text-[10.5px] text-[#374151] leading-relaxed">
                             Focus: Algorithms, Web Technologies, Human-Computer Interaction &amp; Design Thinking.
                           </p>
                         </section>
 
                         {/* Skills & Tools */}
                         <section className="space-y-2.5">
-                          <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] pb-1 border-b border-[#DDD6FE]">
+                          <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2937] pb-1.5 border-b border-gray-300">
                             Skills &amp; Tools
                           </h2>
                           {skillCategories.map((cat) => (
                             <div key={cat.title} className="space-y-1">
-                              <h3 className="text-[10.5px] font-bold text-[#171717]">
+                              <h3 className="text-[10.5px] font-bold text-[#111827]">
                                 {cat.title}
                               </h3>
                               <div className="flex flex-wrap gap-1">
                                 {cat.skills.map((skill) => (
                                   <span
                                     key={skill.name}
-                                    className="px-1.5 py-0.5 rounded bg-white border border-[#E5E5E5] text-[10px] text-[#444444]"
+                                    className="px-1.5 py-0.5 rounded-[2px] bg-gray-50 border border-gray-200 text-[10px] text-[#374151]"
                                   >
                                     {skill.name}
                                   </span>
@@ -456,17 +456,17 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
 
                         {/* Design Process */}
                         <section className="space-y-2">
-                          <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] pb-1 border-b border-[#DDD6FE]">
+                          <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2937] pb-1.5 border-b border-gray-300">
                             Design Process
                           </h2>
                           <div className="grid grid-cols-2 gap-1.5">
                             {PROCESS_STEPS.map((step) => (
                               <div
                                 key={step.num}
-                                className="px-2 py-1 rounded bg-[#F5F3FF] border border-[#DDD6FE] text-[10px] flex items-center gap-1.5"
+                                className="px-2 py-1 rounded-[2px] bg-gray-50 border border-gray-200 text-[10px] flex items-center gap-1.5"
                               >
-                                <span className="font-bold text-[#7C3AED]">{step.num}</span>
-                                <span className="text-[#171717] truncate">{step.label}</span>
+                                <span className="font-bold text-[#1F2937] font-mono">{step.num}</span>
+                                <span className="text-[#374151] truncate">{step.label}</span>
                               </div>
                             ))}
                           </div>
@@ -474,18 +474,18 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
 
                         {/* Core Strengths */}
                         <section className="space-y-2">
-                          <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] pb-1 border-b border-[#DDD6FE]">
+                          <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2937] pb-1.5 border-b border-gray-300">
                             Core Strengths
                           </h2>
                           <ul className="space-y-2">
                             {STRENGTHS.map((s) => (
                               <li key={s.title} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#7C3AED] mt-1.5 shrink-0" />
+                                <span className="w-1 h-1 rounded-full bg-[#374151] mt-1.5 shrink-0" />
                                 <div>
-                                  <span className="text-[11px] font-bold text-[#171717] block leading-tight">
+                                  <span className="text-[11px] font-bold text-[#111827] block leading-tight">
                                     {s.title}
                                   </span>
-                                  <span className="text-[10px] text-[#666666] leading-snug block">
+                                  <span className="text-[10px] text-[#6B7280] leading-snug block">
                                     {s.desc}
                                   </span>
                                 </div>
@@ -498,11 +498,11 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({ isOpen, 
                   </div>
 
                   {/* Resume Footer */}
-                  <footer className="px-5 sm:px-8 py-3 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-1 text-[10.5px] text-[#666666]">
-                    <span>{personalInfo.name} &nbsp;|&nbsp; UI/UX Designer &amp; Creative Designer</span>
+                  <footer className="px-6 sm:px-9 py-3 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10.5px] text-[#6B7280]">
+                    <span>{personalInfo.name} &nbsp;|&nbsp; {personalInfo.title}</span>
                     <a
                       href={`mailto:${personalInfo.email}`}
-                      className="hover:text-[#7C3AED] underline decoration-[#E5E5E5]"
+                      className="hover:text-[#111827] underline decoration-gray-300"
                     >
                       {personalInfo.email}
                     </a>
