@@ -14,8 +14,8 @@ export const services: Service[] = [
   },
   {
     id: 2,
-    title: "Website Design",
-    description: "Create clean, modern and visually appealing website interfaces.",
+    title: "Website Design & Dev",
+    description: "Design and build clean, responsive websites using modern UI principles, HTML, CSS, and React.",
     iconName: "Globe"
   },
   {

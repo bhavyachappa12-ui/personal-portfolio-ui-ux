@@ -37,7 +37,7 @@ export const About: React.FC = () => {
             <span>01. ABOUT ME</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#171717] tracking-tight">
-            Designing with Purpose & Empathy
+            Designing &amp; Building with Purpose
           </h2>
         </div>
 
@@ -51,7 +51,7 @@ export const About: React.FC = () => {
                 I am a B.Tech 3rd-year Computer Science and Engineering student from Jawaharlal Nehru Technological University Gurajada Vizianagaram. I am passionate about UI/UX design, creative problem solving, AI and building practical digital experiences.
               </p>
               <p className="text-base text-[#666666] leading-relaxed">
-                I enjoy creating user-focused designs using Figma, wireframing and prototyping. I am continuously learning new design and technology skills and want to become a professional UI/UX Designer.
+                I enjoy creating user-focused designs using Figma, wireframing, and prototyping—and bringing them to life through clean, responsive web development with HTML, CSS, JavaScript, and React. I am continuously sharpening both my design and coding skills to grow as a versatile UI/UX Designer &amp; Web Developer.
               </p>
             </div>
 
@@ -71,13 +71,13 @@ export const About: React.FC = () => {
 
               <div className="p-5 rounded-2xl bg-[#FAFAF8] border border-[#E5E5E5] hover:border-[#7C3AED]/40 transition-colors">
                 <span className="text-2xl sm:text-3xl font-extrabold text-[#171717] block">
-                  UI/UX
+                  Design &amp; Dev
                 </span>
                 <span className="text-xs sm:text-sm font-medium text-[#666666] mt-1 block">
                   Primary Professional Focus
                 </span>
                 <span className="text-[11px] font-mono text-[#7C3AED] mt-2 block">
-                  Figma & Human-Centered Design
+                  Figma · React · HTML · CSS
                 </span>
               </div>
             </div>
