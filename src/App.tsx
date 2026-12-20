@@ -15,25 +15,46 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['hero', 'about', 'skills', 'services', 'projects', 'experience', 'contact'];
-      const scrollPosition = window.scrollY + 200;
+    const sectionToNavMap: Array<{ id: string; navId: string }> = [
+      { id: 'hero', navId: 'hero' },
+      { id: 'about', navId: 'about' },
+      { id: 'education', navId: 'about' },
+      { id: 'experience', navId: 'experience' },
+      { id: 'skills', navId: 'skills' },
+      { id: 'services', navId: 'services' },
+      { id: 'projects', navId: 'projects' },
+      { id: 'process', navId: 'projects' },
+      { id: 'contact', navId: 'contact' },
+    ];
 
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
+    const updateActiveSection = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom <= 80) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const probeY = window.scrollY + 180;
+      let current = 'hero';
+
+      for (const { id, navId } of sectionToNavMap) {
+        const element = document.getElementById(id);
+        if (element && element.offsetTop <= probeY) {
+          current = navId;
         }
       }
+
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
   }, []);
 
   return (

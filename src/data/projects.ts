@@ -14,6 +14,11 @@ export interface Project {
   role: string;
   tools: string[];
   image: string;
+  atAGlance: {
+    screens: string;
+    timeline: string;
+    takeaway: string;
+  };
   gallery?: ProjectGalleryItem[];
   caseStudy: {
     overview: string;
@@ -39,6 +44,11 @@ export const projects: Project[] = [
     role: "UI/UX Designer",
     tools: ["Figma", "Wireframing", "UI Design", "Prototyping"],
     image: "/assets/aistudio/Screenshot_2026-12-19_190622_57c21ea4.png",
+    atAGlance: {
+      screens: "16 Mobile Screens",
+      timeline: "Concept Case Study",
+      takeaway: "End-to-end cosmetics shopping flow from OTP sign-in to shade swatches, cart updates, and receipt barcodes."
+    },
     caseStudy: {
       overview: "NYX is a beauty & cosmetics e-commerce mobile experience designed around the mantra 'Radiate Confidence. Your Beauty, Your way'. It features a complete 16-screen end-to-end interactive Figma flow spanning onboarding, authentication, shopping, checkout, and retention.",
       problem: "Cosmetic shoppers face friction when choosing shades online, tracking order states, and navigating cluttered checkout processes that obscure pricing and shade details.",
@@ -62,6 +72,11 @@ export const projects: Project[] = [
     role: "UI/UX Designer",
     tools: ["Figma", "Wireframing", "UI Design", "Prototyping"],
     image: "/assets/aistudio/Screenshot_2026-12-19_193407_1aa39051.png",
+    atAGlance: {
+      screens: "8 Screens (4 Lo-Fi · 4 Hi-Fi)",
+      timeline: "First UI/UX Design",
+      takeaway: "Shows full growth from grayscale wireframes to a clear electric-blue money transfer flow."
+    },
     caseStudy: {
       overview: "Finance App is my very first UI/UX design project in Figma—a clean money transfer and personal banking flow demonstrating the progression from 4 low-fidelity grayscale wireframes to 4 vibrant electric-blue high-fidelity mobile screens.",
       problem: "Traditional banking apps suffer from cluttered dashboards, confusing transfer procedures, and lack of visual feedback during money transactions.",
@@ -84,6 +99,11 @@ export const projects: Project[] = [
     role: "UI/UX Designer",
     tools: ["Figma", "Email Design", "HTML/CSS", "Canva"],
     image: "/assets/aistudio/Screenshot_2026-12-19_194418_a409ab03.png",
+    atAGlance: {
+      screens: "1 Frame (6 Modular Blocks)",
+      timeline: "Figma Auto-Layout Study",
+      takeaway: "Scannable newsletter structure pairing a blue brand header, highlight callout, and single primary CTA."
+    },
     caseStudy: {
       overview: "A professional newsletter email template designed in Figma using precise auto-layout constraints (606.4 Fill × 739.8 Hug) to maximize subscriber engagement and open-to-click conversion.",
       problem: "Marketing newsletters often suffer from low click-through rates, illegible font sizes on mobile devices, and cluttered layouts that obscure the main call-to-action.",
@@ -108,6 +128,11 @@ export const projects: Project[] = [
     role: "UI/UX Designer & Developer",
     tools: ["Figma", "React", "Wireframing", "Prototyping", "AI-assisted design"],
     image: "/assets/aistudio/Screenshot_2026-12-19_105654_0c7ffe41.png",
+    atAGlance: {
+      screens: "7 Live Views",
+      timeline: "Completed & Deployed",
+      takeaway: "Bilingual Telugu & English leasing portal making rural farm equipment access simpler and transparent."
+    },
     gallery: [
       {
         src: "/assets/aistudio/Screenshot_2026-12-19_105435_3d67b4b8.png",

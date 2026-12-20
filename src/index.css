@@ -3,6 +3,11 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: #FAFAF8;
@@ -58,7 +63,7 @@ html.dark .bg-dot-pattern {
 }
 
 /* Global Dark Studio Mode overrides aligned to portfolio tokens */
-html.dark .bg-\[\#FAFAF8\] {
+html.dark .bg-\[\#FAFAF8\]:not(.preserve-light-mockup *) {
   background-color: #0B0D13;
 }
 
@@ -99,11 +104,11 @@ html.dark .hover\:bg-slate-100:not(.preserve-light-mockup *):hover {
   background-color: #202538;
 }
 
-html.dark .border-\[\#E5E5E5\] {
+html.dark .border-\[\#E5E5E5\]:not(.preserve-light-mockup *) {
   border-color: #252A3C;
 }
 
-html.dark .border-\[\#E5E5E5\]\/60 {
+html.dark .border-\[\#E5E5E5\]\/60:not(.preserve-light-mockup *) {
   border-color: rgba(37, 42, 60, 0.7);
 }
 
@@ -111,15 +116,15 @@ html.dark .border-slate-200:not(.preserve-light-mockup *) {
   border-color: #252A3C;
 }
 
-html.dark .text-\[\#171717\] {
+html.dark .text-\[\#171717\]:not(.preserve-light-mockup *) {
   color: #F3F4F6;
 }
 
-html.dark .text-\[\#2A2A2A\] {
+html.dark .text-\[\#2A2A2A\]:not(.preserve-light-mockup *) {
   color: #E5E7EB;
 }
 
-html.dark .text-\[\#666666\] {
+html.dark .text-\[\#666666\]:not(.preserve-light-mockup *) {
   color: #A1A8B8;
 }
 
@@ -135,7 +140,7 @@ html.dark .text-slate-500:not(.preserve-light-mockup *) {
   color: #94A0B8;
 }
 
-html.dark .text-\[\#7C3AED\] {
+html.dark .text-\[\#7C3AED\]:not(.preserve-light-mockup *) {
   color: #A78BFA;
 }
 

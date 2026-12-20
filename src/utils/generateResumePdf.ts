@@ -32,7 +32,10 @@ const COLORS = {
   white: [255, 255, 255] as const,
 };
 
-const EXPERIENCES = [
+export const RESUME_SUMMARY =
+  'B.Tech 3rd-year Computer Science and Engineering student at Jawaharlal Nehru Technological University Gurajada Vizianagaram (JNTUGV), passionate about UI/UX design, creative problem solving, AI-assisted workflows, and building practical digital experiences. Skilled in Figma, wireframing, prototyping, and responsive frontend fundamentals.';
+
+export const EXPERIENCES = [
   {
     title: 'UI/UX Designer Intern',
     organization: 'CodSoft',
@@ -61,7 +64,7 @@ const EXPERIENCES = [
   },
 ];
 
-const PROJECT_BULLETS: Record<string, string[]> = {
+export const PROJECT_BULLETS: Record<string, string[]> = {
   'raitu-vedika': [
     'Bilingual (Telugu & English) cooperative agritech portal enabling AP farmers to rent, list, and coordinate farm machinery.',
     'Designed smart keyword, district, and budget filtering (Rs. 500-10,000), Coop-Credit tracking, rental ledger, and Telugu/Tenglish/English owner chat.',
@@ -80,7 +83,7 @@ const PROJECT_BULLETS: Record<string, string[]> = {
   ],
 };
 
-const PROCESS_STEPS = [
+export const PROCESS_STEPS = [
   { num: '01', label: 'Understand' },
   { num: '02', label: 'Research' },
   { num: '03', label: 'Ideate' },
@@ -89,7 +92,7 @@ const PROCESS_STEPS = [
   { num: '06', label: 'Improve' },
 ];
 
-const STRENGTHS = [
+export const STRENGTHS = [
   { title: 'Creative Thinker', desc: 'Translating concepts into clear visual stories' },
   { title: 'Problem Solver', desc: 'Reducing friction with user-centered thinking' },
   { title: 'Detail-Oriented', desc: 'Consistent spacing, type, and hierarchy' },
@@ -195,9 +198,7 @@ function buildResumeDoc(): jsPDF {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.6);
   doc.setTextColor(...COLORS.body);
-  const summaryText = sanitizePdfText(
-    'B.Tech 3rd-year Computer Science and Engineering student at Jawaharlal Nehru Technological University Gurajada Vizianagaram (JNTUGV), passionate about UI/UX design, creative problem solving, AI-assisted workflows, and building practical digital experiences. Skilled in Figma, wireframing, prototyping, and responsive frontend fundamentals.'
-  );
+  const summaryText = sanitizePdfText(RESUME_SUMMARY);
   const summaryLines = doc.splitTextToSize(summaryText, contentWidth);
   doc.text(summaryLines, marginX, y, { lineHeightFactor: 1.38 });
   y += summaryLines.length * 4.1 + 3.5;

@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ArrowUpRight, Figma, Sparkles, CheckCircle2, Layers, Cpu, ShieldAlert, Target, Lightbulb, Compass, Award } from 'lucide-react';
+import { X, ArrowUpRight, ChevronLeft, ChevronRight, Clock, LayoutGrid, Figma, Sparkles, CheckCircle2, Layers, Cpu, ShieldAlert, Target, Lightbulb, Compass, Award } from 'lucide-react';
 import { Project } from '../data/projects';
 import { ImageWithFallback } from './ImageWithFallback';
 import { FinanceWireframes, FINANCE_SCREENS } from './FinanceWireframes';
@@ -11,9 +11,29 @@ import { NyxWireframesShowcase, NYX_SCREENS } from './NyxWireframesShowcase';
 interface ProjectDetailsProps {
   project: Project | null;
   onClose: () => void;
+  onSelectProject?: (project: Project) => void;
+  prevProject?: Project | null;
+  nextProject?: Project | null;
+  currentIndex?: number;
+  totalCount?: number;
 }
 
-export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose }) => {
+export const ProjectDetails: React.FC<ProjectDetailsProps> = ({
+  project,
+  onClose,
+  onSelectProject,
+  prevProject = null,
+  nextProject = null,
+  currentIndex = -1,
+  totalCount = 0,
+}) => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (project && scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [project?.id]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -51,7 +71,10 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex justify-center items-start p-2 sm:p-4 md:p-6 lg:p-10">
+      <div
+        ref={scrollContainerRef}
+        className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex justify-center items-start p-2 sm:p-4 md:p-6 lg:p-10"
+      >
 
         {/* Overlay Backdrop Click */}
         <motion.div
@@ -64,35 +87,64 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose
 
         {/* Case Study Modal Dialog */}
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
+          key={project.id}
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.98 }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="bg-[#FAFAF8] w-full max-w-5xl rounded-2xl md:rounded-3xl border border-[#E5E5E5] shadow-2xl overflow-hidden my-auto my-6"
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          className="bg-[#FAFAF8] w-full max-w-5xl rounded-2xl md:rounded-3xl border border-[#E5E5E5] shadow-2xl overflow-hidden my-6"
         >
 
           {/* Sticky Header */}
-          <div className="sticky top-0 z-20 bg-white/90 backdrop-blur-md px-6 py-4 border-b border-[#E5E5E5] flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED]" />
-              <div className="truncate">
-                <span className="text-xs font-mono font-bold text-[#7C3AED] uppercase block">
+          <div className="sticky top-0 z-20 bg-white/90 backdrop-blur-md px-4 sm:px-6 py-4 border-b border-[#E5E5E5] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED] shrink-0" />
+              <div className="min-w-0">
+                <span className="text-[11px] font-mono font-bold text-[#7C3AED] uppercase block truncate">
                   {project.category}
                 </span>
-                <h3 className="text-base font-bold text-[#171717] truncate">
+                <h3 className="text-sm sm:text-base font-bold text-[#171717] truncate">
                   {project.name} — UX Case Study
                 </h3>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-2 rounded-full bg-[#FAFAF8] hover:bg-slate-200 text-[#171717] transition-colors"
-              aria-label="Close Case Study"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {onSelectProject && prevProject && nextProject && totalCount > 1 && (
+                <div className="hidden sm:flex items-center gap-1 mr-1 pr-2 border-r border-[#E5E5E5]">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(prevProject)}
+                    aria-label={`Previous project: ${prevProject.name}`}
+                    title={`Previous: ${prevProject.name}`}
+                    className="p-1.5 rounded-full bg-[#FAFAF8] border border-[#E5E5E5] text-[#171717] hover:border-[#7C3AED] hover:text-[#7C3AED] transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-[11px] font-mono text-[#666666] px-1.5 tabular-nums">
+                    {currentIndex + 1} / {totalCount}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(nextProject)}
+                    aria-label={`Next project: ${nextProject.name}`}
+                    title={`Next: ${nextProject.name}`}
+                    className="p-1.5 rounded-full bg-[#FAFAF8] border border-[#E5E5E5] text-[#171717] hover:border-[#7C3AED] hover:text-[#7C3AED] transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-2 rounded-full bg-[#FAFAF8] hover:bg-slate-200 text-[#171717] transition-colors"
+                aria-label="Close Case Study"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           <div className="p-6 sm:p-8 md:p-10 space-y-10">
@@ -153,6 +205,51 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose
                     {tool}
                   </span>
                 ))}
+              </div>
+            </div>
+
+            {/* At-a-Glance Summary Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.6fr] gap-3">
+              <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] flex items-start gap-3 shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED] shrink-0">
+                  <LayoutGrid className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#666666] block">
+                    Scope / Screens
+                  </span>
+                  <span className="text-sm font-bold text-[#171717] leading-snug block mt-0.5">
+                    {project.atAGlance.screens}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] flex items-start gap-3 shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED] shrink-0">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#666666] block">
+                    Stage / Timeline
+                  </span>
+                  <span className="text-sm font-bold text-[#171717] leading-snug block mt-0.5">
+                    {project.atAGlance.timeline}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white border border-[#E5E5E5] flex items-start gap-3 shadow-xs sm:col-span-2 lg:col-span-1">
+                <div className="w-9 h-9 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-center text-[#7C3AED] shrink-0">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#7C3AED] font-bold block">
+                    Key Takeaway
+                  </span>
+                  <span className="text-xs sm:text-sm font-medium text-[#171717] leading-snug block mt-0.5">
+                    {project.atAGlance.takeaway}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -279,6 +376,47 @@ export const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose
                 })}
               </div>
             </div>
+
+            {/* Next / Previous Project Navigation */}
+            {onSelectProject && prevProject && nextProject && totalCount > 1 && (
+              <div className="pt-6 border-t border-[#E5E5E5] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(prevProject)}
+                  className="group p-4 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#7C3AED] transition-all text-left flex items-center gap-3 shadow-xs"
+                >
+                  <span className="w-9 h-9 rounded-full bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#171717] group-hover:bg-[#7C3AED] group-hover:text-white group-hover:border-[#7C3AED] transition-colors shrink-0">
+                    <ChevronLeft className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono uppercase text-[#666666] block">
+                      Previous Project
+                    </span>
+                    <span className="text-sm font-bold text-[#171717] group-hover:text-[#7C3AED] transition-colors truncate block">
+                      {prevProject.name}
+                    </span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(nextProject)}
+                  className="group p-4 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#7C3AED] transition-all text-right flex items-center justify-end gap-3 shadow-xs"
+                >
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono uppercase text-[#666666] block">
+                      Next Project
+                    </span>
+                    <span className="text-sm font-bold text-[#171717] group-hover:text-[#7C3AED] transition-colors truncate block">
+                      {nextProject.name}
+                    </span>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#171717] group-hover:bg-[#7C3AED] group-hover:text-white group-hover:border-[#7C3AED] transition-colors shrink-0">
+                    <ChevronRight className="w-4 h-4" />
+                  </span>
+                </button>
+              </div>
+            )}
 
             {/* Footer Action inside Modal */}
             <div className="pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-4">

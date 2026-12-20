@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, MapPin, Send, Download, Eye, CheckCircle2, FileText, ArrowUpRight, Linkedin, Loader2, AlertCircle } from 'lucide-react';
+import { Mail, MapPin, Send, Download, Eye, CheckCircle2, FileText, ArrowUpRight, Linkedin, Github, Figma, Loader2, AlertCircle, Copy, Check } from 'lucide-react';
 import { personalInfo } from '../data/config';
 import { generateResumePdf } from '../utils/generateResumePdf';
 import { ResumePreviewModal } from './ResumePreviewModal';
@@ -16,6 +16,24 @@ export const Contact: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [resumeStatus, setResumeStatus] = useState<ResumeStatus>('idle');
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = personalInfo.email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setEmailCopied(true);
+    window.setTimeout(() => setEmailCopied(false), 2200);
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -247,40 +265,95 @@ export const Contact: React.FC = () => {
 
             {/* Direct Contact Cards */}
             <div className="space-y-4 pt-2">
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#7C3AED] transition-all duration-200 flex items-center gap-4 group shadow-xs"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white transition-all">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-mono text-[#666666] block">Direct Email</span>
-                  <span className="text-sm font-bold text-[#171717] group-hover:text-[#7C3AED] transition-colors">
-                    {personalInfo.email}
-                  </span>
-                </div>
-              </a>
-
-              <a
-                href={personalInfo.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#7C3AED] transition-all duration-200 flex items-center justify-between group shadow-xs"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white transition-all">
-                    <Linkedin className="w-5 h-5" />
+              <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#7C3AED] transition-all duration-200 flex items-center justify-between gap-3 group shadow-xs">
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="flex items-center gap-4 min-w-0 flex-1"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white transition-all shrink-0">
+                    <Mail className="w-5 h-5" />
                   </div>
-                  <div>
-                    <span className="text-xs font-mono text-[#666666] block">LinkedIn Profile</span>
-                    <span className="text-sm font-bold text-[#171717] group-hover:text-[#7C3AED] transition-colors">
-                      {personalInfo.socials.linkedin.replace('https://', '')}
+                  <div className="min-w-0">
+                    <span className="text-xs font-mono text-[#666666] block">Direct Email</span>
+                    <span className="text-sm font-bold text-[#171717] group-hover:text-[#7C3AED] transition-colors block truncate">
+                      {personalInfo.email}
                     </span>
                   </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#7C3AED] transition-colors" />
-              </a>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={emailCopied ? 'Email address copied' : 'Copy email address'}
+                  title={emailCopied ? 'Copied!' : 'Copy email address'}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all shrink-0 active:scale-95 ${
+                    emailCopied
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                      : 'bg-[#FAFAF8] border-[#E5E5E5] text-[#171717] hover:border-[#7C3AED] hover:text-[#7C3AED]'
+                  }`}
+                >
+                  {emailCopied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                {[
+                  {
+                    name: 'LinkedIn',
+                    subtitle: 'Connect',
+                    href: personalInfo.socials.linkedin,
+                    icon: Linkedin,
+                  },
+                  {
+                    name: 'GitHub',
+                    subtitle: 'Code',
+                    href: personalInfo.socials.github,
+                    icon: Github,
+                  },
+                  {
+                    name: 'Figma',
+                    subtitle: 'Designs',
+                    href: personalInfo.socials.figma,
+                    icon: Figma,
+                  },
+                ].map((profile) => {
+                  const IconComp = profile.icon;
+                  return (
+                    <a
+                      key={profile.name}
+                      href={profile.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-4 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#7C3AED] transition-all duration-200 flex flex-col justify-between gap-3 group shadow-xs"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="w-10 h-10 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white transition-all">
+                          <IconComp className="w-4 h-4" />
+                        </div>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#7C3AED] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      </div>
+                      <div>
+                        <span className="text-sm font-bold text-[#171717] group-hover:text-[#7C3AED] transition-colors block">
+                          {profile.name}
+                        </span>
+                        <span className="text-[11px] font-mono text-[#666666] block">
+                          {profile.subtitle}
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
 
               <div className="p-5 rounded-2xl bg-white border border-[#E5E5E5] flex items-center gap-4 shadow-xs">
                 <div className="w-12 h-12 rounded-xl bg-[#FAFAF8] border border-[#E5E5E5] flex items-center justify-center text-[#7C3AED]">
