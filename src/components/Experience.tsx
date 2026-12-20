@@ -90,9 +90,9 @@ export const Experience: React.FC = () => {
                   <span className="text-xs font-mono font-semibold text-[#666666] uppercase tracking-wider block">Key Focus Areas:</span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     {exp.highlights.map((item, hIdx) => (
-                      <div key={hIdx} className="flex items-center gap-2 text-xs text-[#666666] bg-white p-2 rounded-lg border border-[#E5E5E5]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                        <span className="truncate">{item}</span>
+                      <div key={hIdx} className="flex items-start gap-2 text-xs text-[#666666] bg-white p-2.5 rounded-lg border border-[#E5E5E5]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span className="leading-snug">{item}</span>
                       </div>
                     ))}
                   </div>
